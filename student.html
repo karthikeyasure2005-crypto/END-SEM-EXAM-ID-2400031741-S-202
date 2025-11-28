@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-step Student Registration</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .step { display: none; }
+    .active { display: block; }
+    .btn { padding: 8px 14px; margin: 10px 5px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Student Registration Form</h2>
+
+    <div id="step1" class="step active">
+    <h3>Step 1: Enter Details</h3>
+    <label>Name: </label>
+    <input type="text" id="name" /><br/><br/>
+
+    <label>Email: </label>
+    <input type="email" id="email" /><br/><br/>
+
+    <button class="btn" onclick="goToStep2()">Next</button>
+  </div>
+
+    <div id="step2" class="step">
+    <h3>Step 2: Summary</h3>
+    <p><strong>Name:</strong> <span id="summary-name"></span></p>
+    <p><strong>Email:</strong> <span id="summary-email"></span></p>
+
+    <button class="btn" onclick="goBack()">Back</button>
+  </div>
+
+
+  <script>
+    function goToStep2() {
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+
+      document.getElementById('summary-name').innerText = name;
+      document.getElementById('summary-email').innerText = email;
+
+      document.getElementById('step1').classList.remove('active');
+      document.getElementById('step2').classList.add('active');
+    }
+
+    function goBack() {
+      document.getElementById('step2').classList.remove('active');
+      document.getElementById('step1').classList.add('active');
+    }
+  </script>
+</body>
+</html>
